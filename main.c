@@ -2,10 +2,29 @@
 #include <stdlib.h>
 #include <string.h>
 
-// 1. Khai báo cấu trúc dữ liệu theo yêu cầu
-struct Ngay {
-    int ngay, thang, nam;
-};
+// TEST CASE 1: Kiểm tra sắp xếp và tìm trùng ngày sinh
+//  -input
+// - Nhập số lượng: 3
+// - Sinh viên 1: MaSV: 003, HoTen: Nguyen Van A, NgaySinh: 15 05 2005
+// - Sinh viên 2: MaSV: 001, HoTen: Tran Thi B,   NgaySinh: 15 05 2005
+// - Sinh viên 3: MaSV: 002, HoTen: Le Van C,     NgaySinh: 20 10 2005
+
+// => output:
+// 1. Danh sách sắp xếp theo mã: 001 (Tran Thi B) -> 002 (Le Van C) -> 003 (Nguyen Van A).
+// 2. Câu 3 báo: "Nguyen Van A và Tran Thi B trùng ngày sinh (15/05/2005)".
+// 3. Câu 4: Sau khi xóa, chỉ còn lại sinh viên Le Van C.
+
+// TEST CASE 2: Kiểm tra khi không có ai trùng ngày sinh
+//input
+// - Nhập số lượng: 2
+// - Sinh viên 1: MaSV: 001, HoTen: Nguyen Van X, NgaySinh: 01 01 2000
+// - Sinh viên 2: MaSV: 002, HoTen: Tran Van Y,   NgaySinh: 02 02 2000
+
+// =>output:
+// 1. Câu 3 báo: "Khong tim thay sinh vien cung ngay sinh".
+ struct Ngay {
+     int ngay, thang, nam;
+ };
 
 struct SinhVien {
     char maSV[8];
